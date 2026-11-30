@@ -1,0 +1,5 @@
+{
+  "name": "Shop The Room",
+  "description": "Transform any room photo into an instantly shoppable furniture list using AI. Identify items, compare prices, and turn inspiration into reality.",
+  "requestFramePermissions": ["camera"]
+}
