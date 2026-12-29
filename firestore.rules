@@ -66,6 +66,15 @@ service cloud.firestore {
              data.email is string && data.email.size() < 256;
     }
 
+    function hasNoPrivilegedRole(data) {
+      return !('role' in data) || data.role in ['user', 'viewer', 'member'];
+    }
+
+    function roleUnchanged() {
+      return (!('role' in request.resource.data) && !('role' in resource.data)) ||
+             (request.resource.data.get('role', null) == resource.data.get('role', null));
+    }
+
     function isValidScan(data) {
       return data.keys().hasAll(['userId', 'imageUrl', 'timestamp', 'status']) &&
              data.userId == request.auth.uid &&
@@ -82,8 +91,8 @@ service cloud.firestore {
     
     match /users/{userId} {
       allow read: if isOwner(userId) || isAdmin();
-      allow create: if isOwner(userId) && isValidUser(request.resource.data);
-      allow update: if isOwner(userId) && isValidUser(request.resource.data) && request.resource.data.uid == resource.data.uid;
+      allow create: if isOwner(userId) && isValidUser(request.resource.data) && hasNoPrivilegedRole(request.resource.data);
+      allow update: if isOwner(userId) && isValidUser(request.resource.data) && request.resource.data.uid == resource.data.uid && (roleUnchanged() || isAdmin());
     }
 
     match /scans/{scanId} {
