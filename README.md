@@ -28,3 +28,5 @@ Run Python pricing utility tests:
 ```bash
 python3 -B -m unittest discover -s tests
 ```
+
+Included helpers: `tools/budget_fit.py`, `tools/room_products.py`, `tools/room_total_summary.py`, and `tools/room_quote_export.py` (formula-safe CSV and JSON room quote exports).
