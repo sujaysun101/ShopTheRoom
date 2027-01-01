@@ -1,0 +1,10 @@
+{
+  "collection": "room_product_embeddings",
+  "vectors": {
+    "size": 1536,
+    "distance": "Cosine"
+  },
+  "optimizers_config": {
+    "indexing_threshold": 10000
+  }
+}
